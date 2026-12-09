@@ -1,7 +1,8 @@
 # Relay
 
-Relay is a full-stack, real-time AI chat workspace built with Django, Django Channels (ASGI/Daphne), PostgreSQL, and React (Vite + Tailwind CSS).
+Real-time streaming chatbot built with **Django**, **Django Channels (ASGI)**, **PostgreSQL**, and **React** — featuring JWT-authenticated WebSockets and dual-mode (Live LLM + Simulated) token streaming.
 
+[![Architecture diagram of git8abhay/relay-chat](https://gitdiagram.com/git8abhay/relay-chat/diagram.png)](https://gitdiagram.com/git8abhay/relay-chat?utm_source=readme&utm_medium=picture)
 ---
 
 ## Key Features
