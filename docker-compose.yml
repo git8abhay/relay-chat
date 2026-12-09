@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: relay_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: relay_chat
+      POSTGRES_USER: relay_user
+      POSTGRES_PASSWORD: relay_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - relay_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U relay_user -d relay_chat"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  relay_pgdata:

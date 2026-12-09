@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #FAF9F6;
+  --bg-sidebar: #F2EFE9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #F5F2EC;
+  --bg-user-bubble: #EFECE5;
+  --bg-code: #F4F1EA;
+  --bg-code-header: #EBE7DF;
+  --border-subtle: #E6E2DA;
+  --border-strong: #D4CFC4;
+  --text-primary: #1C1917;
+  --text-muted: #6B655E;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-soft: rgba(180, 83, 9, 0.12);
+  --btn-primary-bg: #1F2937;
+  --btn-primary-hover: #111827;
+  --btn-primary-text: #FAF9F6;
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.08);
+  --success: #15803D;
+  --warning: #B45309;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #141619;
+  --bg-sidebar: #1B1E22;
+  --bg-surface: #22262B;
+  --bg-surface-hover: #282D33;
+  --bg-user-bubble: #232830;
+  --bg-code: #181B1F;
+  --bg-code-header: #1F2328;
+  --border-subtle: #2E333A;
+  --border-strong: #3B414A;
+  --text-primary: #E7E5E4;
+  --text-muted: #9CA3AF;
+  --accent: #D97706;
+  --accent-hover: #F59E0B;
+  --accent-soft: rgba(217, 119, 6, 0.16);
+  --btn-primary-bg: #E5E7EB;
+  --btn-primary-hover: #F3F4F6;
+  --btn-primary-text: #141619;
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.12);
+  --success: #4ADE80;
+  --warning: #FBBF24;
+  color-scheme: dark;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* Blinking streaming cursor */
+@keyframes relay-cursor-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.relay-streaming-cursor {
+  display: inline-block;
+  width: 0.45em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background-color: var(--accent);
+  border-radius: 1px;
+  animation: relay-cursor-blink 0.9s steps(2, start) infinite;
+}
+
+/* Editorial Markdown styling */
+.relay-prose {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.relay-prose > *:first-child {
+  margin-top: 0;
+}
+
+.relay-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.relay-prose p {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.relay-prose h1,
+.relay-prose h2,
+.relay-prose h3,
+.relay-prose h4 {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin-top: 1.35rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.relay-prose h1 {
+  font-size: 1.25rem;
+}
+
+.relay-prose h2 {
+  font-size: 1.1rem;
+}
+
+.relay-prose h3 {
+  font-size: 1rem;
+}
+
+.relay-prose ul,
+.relay-prose ol {
+  margin-top: 0.65rem;
+  margin-bottom: 0.65rem;
+  padding-left: 1.35rem;
+}
+
+.relay-prose ul {
+  list-style-type: disc;
+}
+
+.relay-prose ol {
+  list-style-type: decimal;
+}
+
+.relay-prose li {
+  margin-top: 0.28rem;
+  margin-bottom: 0.28rem;
+}
+
+.relay-prose li > p {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.relay-prose blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 0.9rem;
+  margin: 0.85rem 0;
+  color: var(--text-muted);
+}
+
+.relay-prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1.25rem 0;
+}
+
+.relay-prose a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.relay-prose a:hover {
+  color: var(--accent-hover);
+}
+
+.relay-prose strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.relay-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.9rem 0;
+  font-size: 0.875rem;
+}
+
+.relay-prose th,
+.relay-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+}
+
+.relay-prose th {
+  background-color: var(--bg-sidebar);
+  font-weight: 600;
+}
+
+.relay-prose :not(pre) > code {
+  font-size: 0.84em;
+  background-color: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+  color: var(--text-primary);
+}
